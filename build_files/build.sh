@@ -7,8 +7,6 @@ log() { echo "=== $* ==="; }
 # ── COPR Repos ─────────────────────────────────────────────────────────────────
 log "Enabling COPR repos..."
 COPR_REPOS=(
-  # yalter/niri-git
-  # duxlabs/dms-git
   yalter/niri
   duxlabs/dms
   duxlabs/dux-repo
@@ -27,13 +25,14 @@ log "Adding Terra repo..."
 curl -fsSL https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo \
   -o /etc/yum.repos.d/terra.repo
 
-# Repo priorities (lower = higher priority)
-# echo "priority=1" >>/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:yalter:niri-git.repo
-echo "priority=1" >>/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:yalter:niri.repo
-echo "priority=1" >>/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:ulysg:xwayland-satellite.repo
-echo "priority=1" >>/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:deltacopy:darkly.repo
-echo "priority=1" >>/etc/yum.repos.d/_copr:copr.fedorainfracloud.org:duxlabs:dux-repo.repo
-dnf5 -y config-manager setopt 'terra.enabled=1' 'terra*.priority=2'
+dnf5 -y config-manager setopt \
+  'copr:copr.fedorainfracloud.org:yalter:niri.priority=1' \
+  'copr:copr.fedorainfracloud.org:ulysg:xwayland-satellite.priority=1' \
+  'copr:copr.fedorainfracloud.org:deltacopy:darkly.priority=1' \
+  'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.priority=1' \
+  'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.excludepkgs=ghostty' \
+  'terra.enabled=1' \
+  'terra*.priority=2'
 
 # ── Packages ───────────────────────────────────────────────────────────────────
 PKGS=(
@@ -78,6 +77,9 @@ PKGS=(
   greetd
   oo7-cli
   pam_oo7
+
+  # Terminal
+  ghostty
 
   # Addons
   scrcpy
