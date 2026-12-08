@@ -58,9 +58,9 @@ PKGS=(
   dux-gop
   dux-icons
   dux-search
-  dux-files
-  dux-calendar
   dux-greeter
+  #dux-files
+  #dux-calendar
   matugen
   quickshell
   ffmpegthumbnailer
