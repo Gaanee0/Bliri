@@ -61,9 +61,9 @@ PKGS=(
   dux-greeter
   #dux-files
   #dux-calendar
+  ffmpegthumbnailer
   matugen
   quickshell
-  ffmpegthumbnailer
   adw-gtk3-theme
   darkly
   darkly-qt5
