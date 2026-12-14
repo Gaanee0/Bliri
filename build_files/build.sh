@@ -40,14 +40,12 @@ dnf5 -y config-manager setopt \
 PKGS=(
   # Hardware
   asusctl
-  adb-enhanced
   libfprint-elanmoc2
   fprintd
   fprintd-pam
 
   # Niri WM
   niri
-  iio-niri
   xwayland-satellite
   xdg-desktop-portal-gnome
 
@@ -59,8 +57,6 @@ PKGS=(
   dux-icons
   dux-search
   dux-greeter
-  #dux-files
-  #dux-calendar
   ffmpegthumbnailer
   matugen
   quickshell
@@ -75,7 +71,6 @@ PKGS=(
   gammastep
   cups-pk-helper
   khal
-  #wl-mirror
   greetd
   oo7-cli
   pam_oo7
