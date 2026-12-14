@@ -75,7 +75,7 @@ PKGS=(
   gammastep
   cups-pk-helper
   khal
-  wl-mirror
+  #wl-mirror
   greetd
   oo7-cli
   pam_oo7
@@ -84,7 +84,7 @@ PKGS=(
   ghostty
 
   # Addons
-  scrcpy
+  #scrcpy
   brew-proxy
   brew-proxy-selinux
 
