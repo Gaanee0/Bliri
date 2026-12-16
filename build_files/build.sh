@@ -46,6 +46,7 @@ PKGS=(
 
   # Niri WM
   niri
+  #iio-niri
   xwayland-satellite
   xdg-desktop-portal-gnome
 
@@ -70,7 +71,6 @@ PKGS=(
   cava
   gammastep
   cups-pk-helper
-  khal
   greetd
   oo7-cli
   pam_oo7
