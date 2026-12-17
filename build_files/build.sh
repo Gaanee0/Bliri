@@ -53,6 +53,8 @@ PKGS=(
   dux-icons
   dux-search
   dux-greeter
+  dux-gop
+  dux-qt-base
   ffmpegthumbnailer
   matugen
   adw-gtk3-theme
@@ -71,8 +73,10 @@ PKGS=(
 
   # Addons
   brew-proxy
+  brew-proxy-selinux
 
   # Fonts & themes
+  material-symbols-fonts
   papirus-icon-theme
 )
 
