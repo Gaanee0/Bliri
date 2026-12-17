@@ -41,37 +41,28 @@ PKGS=(
   # Hardware
   asusctl
   libfprint-elanmoc2
-  fprintd
   fprintd-pam
 
   # Niri WM
   niri
-  #iio-niri
   xwayland-satellite
   xdg-desktop-portal-gnome
 
   # Dux Desktop
   dms
-  dms-cli
-  dux-qt-base
-  dux-gop
   dux-icons
   dux-search
   dux-greeter
   ffmpegthumbnailer
   matugen
-  quickshell
   adw-gtk3-theme
   darkly
-  darkly-qt5
-  darkly-qt6
   nwg-look
   qt6ct
   qt5ct
   cava
   gammastep
   cups-pk-helper
-  greetd
   oo7-cli
   pam_oo7
 
@@ -79,12 +70,9 @@ PKGS=(
   ghostty
 
   # Addons
-  #scrcpy
   brew-proxy
-  brew-proxy-selinux
 
   # Fonts & themes
-  material-symbols-fonts
   papirus-icon-theme
 )
 
