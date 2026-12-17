@@ -54,7 +54,7 @@ PKGS=(
   dux-search
   dux-greeter
   dux-gop
-  dux-qt-base
+  dux-qt-runtime
   ffmpegthumbnailer
   matugen
   adw-gtk3-theme
