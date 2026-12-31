@@ -99,8 +99,11 @@ PKGS=(
   papirus-icon-theme
 )
 
-log "Swapping libfprint and installing all packages in a single transaction..."
-dnf5 -y "${DNF_OPTS[@]}" install --allowerasing "${PKGS[@]}"
+log "Swapping libfprint for libfprint-elanmoc2..."
+dnf5 -y "${DNF_OPTS[@]}" swap --allowerasing libfprint libfprint-elanmoc2
+
+log "Installing packages..."
+dnf5 -y "${DNF_OPTS[@]}" install "${PKGS[@]}"
 
 log "Cleaning up caches and temporary metadata..."
 rm -rf /var/cache/dnf5/* /var/cache/libdnf5/* /var/cache/dnf/* /tmp/*
