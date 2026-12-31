@@ -61,7 +61,6 @@ dnf5 -y config-manager setopt \
 PKGS=(
   # Hardware & fingerprint swap
   asusctl
-  libfprint-elanmoc2
 
   # Niri WM
   niri
