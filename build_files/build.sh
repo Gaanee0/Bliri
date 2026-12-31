@@ -3,14 +3,14 @@ set ${SET_X:+-x} -euo pipefail
 
 log() { echo "=== $* ==="; }
 
-log "Configuring DNF5 for maximum speed..."
 DNF_OPTS=(
   --setopt=max_parallel_downloads=20
-  --setopt=fastestmirror=True
-  --setopt=deltarpm=False
+  --setopt=fastestmirror=False
   --setopt=install_weak_deps=False
   --setopt=metadata_timer_sync=0
   --setopt=keepcache=False
+  --setopt=countme=False
+  --setopt=tsflags=nodocs
 )
 
 log "Enabling COPR repos and fetching Terra repo in parallel..."
@@ -59,9 +59,9 @@ dnf5 -y config-manager setopt \
   'terra*.priority=2'
 
 PKGS=(
-  # Hardware
+  # Hardware & fingerprint swap
   asusctl
-  fprintd-pam
+  libfprint-elanmoc2
 
   # Niri WM
   niri
@@ -85,13 +85,12 @@ PKGS=(
   cava
   gammastep
   cups-pk-helper
-  oo7-cli
   pam_oo7
 
   # Terminal
   ghostty
 
-  # Addons
+  # Brew Security
   brew-proxy
   brew-proxy-selinux
 
@@ -100,12 +99,8 @@ PKGS=(
   papirus-icon-theme
 )
 
-log "Swapping libfprint for libfprint-elanmoc2..."
-dnf5 -y "${DNF_OPTS[@]}" swap --allowerasing libfprint libfprint-elanmoc2
-
-log "Installing packages..."
-dnf5 -y "${DNF_OPTS[@]}" install "${PKGS[@]}"
+log "Swapping libfprint and installing all packages in a single transaction..."
+dnf5 -y "${DNF_OPTS[@]}" install --allowerasing "${PKGS[@]}"
 
 log "Cleaning up caches and temporary metadata..."
-dnf5 clean all
-rm -rf /var/cache/dnf5/* /var/cache/libdnf5/* /tmp/*
+rm -rf /var/cache/dnf5/* /var/cache/libdnf5/* /var/cache/dnf/* /tmp/*
