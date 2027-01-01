@@ -18,14 +18,14 @@ COPR_REPOS=(
   yalter/niri
   duxlabs/dms
   duxlabs/dux-repo
-  ulysg/xwayland-satellite
   gaanee/libfprint-elanmoc2
-  deltacopy/darkly
   amaranth/homebrew
   scottames/ghostty
+  # ulysg/xwayland-satellite
+  # deltacopy/darkly
 )
 
-curl -fsSL --retry 3 --retry-all-errors --http2 \
+curl -fsSL --retry 3 --retry-all-errors --http2 --parallel --parallel-immediate \
   https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo \
   -o /etc/yum.repos.d/terra.repo &
 TERRA_PID=$!
@@ -56,7 +56,8 @@ dnf5 -y config-manager setopt \
   'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.priority=1' \
   'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.excludepkgs=ghostty' \
   'terra.enabled=1' \
-  'terra*.priority=2'
+  'terra*.priority=2' \
+  'terra*.excludepkgs=ghostty*'
 
 PKGS=(
   # Hardware & fingerprint swap
