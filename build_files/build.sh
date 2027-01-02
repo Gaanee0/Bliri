@@ -21,8 +21,6 @@ COPR_REPOS=(
   gaanee/libfprint-elanmoc2
   amaranth/homebrew
   scottames/ghostty
-  # ulysg/xwayland-satellite
-  # deltacopy/darkly
 )
 
 curl -fsSL --retry 3 --retry-all-errors --http2 --parallel --parallel-immediate \
@@ -51,9 +49,7 @@ log "Applying repo priorities and exclusions..."
 dnf5 -y config-manager setopt \
   'copr:copr.fedorainfracloud.org:yalter:niri.priority=1' \
   'copr:copr.fedorainfracloud.org:scottames:ghostty.priority=1' \
-  # 'copr:copr.fedorainfracloud.org:ulysg:xwayland-satellite.priority=1' \
-# 'copr:copr.fedorainfracloud.org:deltacopy:darkly.priority=1' \
-'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.priority=1' \
+  'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.priority=1' \
   'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.excludepkgs=ghostty' \
   'terra.enabled=1' \
   'terra*.priority=2' \
