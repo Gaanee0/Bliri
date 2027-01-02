@@ -51,9 +51,9 @@ log "Applying repo priorities and exclusions..."
 dnf5 -y config-manager setopt \
   'copr:copr.fedorainfracloud.org:yalter:niri.priority=1' \
   'copr:copr.fedorainfracloud.org:scottames:ghostty.priority=1' \
-  'copr:copr.fedorainfracloud.org:ulysg:xwayland-satellite.priority=1' \
-  'copr:copr.fedorainfracloud.org:deltacopy:darkly.priority=1' \
-  'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.priority=1' \
+  # 'copr:copr.fedorainfracloud.org:ulysg:xwayland-satellite.priority=1' \
+# 'copr:copr.fedorainfracloud.org:deltacopy:darkly.priority=1' \
+'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.priority=1' \
   'copr:copr.fedorainfracloud.org:duxlabs:dux-repo.excludepkgs=ghostty' \
   'terra.enabled=1' \
   'terra*.priority=2' \
